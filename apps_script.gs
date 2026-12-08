@@ -105,7 +105,7 @@ function updateSummary() {
   sheet.getRange(9, 1, 1, width).setFontWeight("bold");
   sheet.getRange(10, 4, 8, 3).setNumberFormat("0.0%");
   sheet.getRange(10, 7, 8, 1).setNumberFormat("+0.00;-0.00;0.00");
-  sheet.autoResizeColumns(1, width);
+  [260, 150, 70, 100, 80, 100, 190].forEach((pixels, i) => sheet.setColumnWidth(i + 1, pixels));
 }
 
 function doGet() {
