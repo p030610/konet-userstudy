@@ -1,0 +1,865 @@
+{
+ "clips": [
+  "C004_J_1_F_02_007_A",
+  "C004_J_1_F_02_008_A",
+  "C004_J_1_F_02_010_A",
+  "C004_J_1_F_02_012_A",
+  "C293_J_1_F_03_002_A",
+  "C293_J_1_F_03_003_A",
+  "C293_J_1_F_03_004_A",
+  "C293_J_1_F_03_010_A",
+  "C596_K_3_F_06_001_A",
+  "C596_K_3_F_06_003_A",
+  "C596_K_3_F_06_004_A",
+  "C596_K_3_F_06_009_A",
+  "C670_K_5_M_04_003_A",
+  "C670_K_5_M_04_005_A",
+  "C670_K_5_M_04_007_A",
+  "C670_K_5_M_04_010_A",
+  "C686_K_3_M_01_001_A",
+  "C686_K_3_M_01_003_A",
+  "C686_K_3_M_01_004_A",
+  "C686_K_3_M_01_011_A"
+ ],
+ "rivals": [
+  "latentsync",
+  "ditto",
+  "videoretalking",
+  "musetalk"
+ ],
+ "pairs": [
+  {
+   "id": "c00-latentsync",
+   "clip": 0,
+   "slug": "C004_J_1_F_02_007_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c00-latentsync-ab.mp4",
+    "ba": "media/c00-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c00-ditto",
+   "clip": 0,
+   "slug": "C004_J_1_F_02_007_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c00-ditto-ab.mp4",
+    "ba": "media/c00-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c00-videoretalking",
+   "clip": 0,
+   "slug": "C004_J_1_F_02_007_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c00-videoretalking-ab.mp4",
+    "ba": "media/c00-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c00-musetalk",
+   "clip": 0,
+   "slug": "C004_J_1_F_02_007_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c00-musetalk-ab.mp4",
+    "ba": "media/c00-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c01-latentsync",
+   "clip": 1,
+   "slug": "C004_J_1_F_02_008_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c01-latentsync-ab.mp4",
+    "ba": "media/c01-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c01-ditto",
+   "clip": 1,
+   "slug": "C004_J_1_F_02_008_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c01-ditto-ab.mp4",
+    "ba": "media/c01-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c01-videoretalking",
+   "clip": 1,
+   "slug": "C004_J_1_F_02_008_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c01-videoretalking-ab.mp4",
+    "ba": "media/c01-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c01-musetalk",
+   "clip": 1,
+   "slug": "C004_J_1_F_02_008_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c01-musetalk-ab.mp4",
+    "ba": "media/c01-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c02-latentsync",
+   "clip": 2,
+   "slug": "C004_J_1_F_02_010_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c02-latentsync-ab.mp4",
+    "ba": "media/c02-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c02-ditto",
+   "clip": 2,
+   "slug": "C004_J_1_F_02_010_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c02-ditto-ab.mp4",
+    "ba": "media/c02-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c02-videoretalking",
+   "clip": 2,
+   "slug": "C004_J_1_F_02_010_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c02-videoretalking-ab.mp4",
+    "ba": "media/c02-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c02-musetalk",
+   "clip": 2,
+   "slug": "C004_J_1_F_02_010_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c02-musetalk-ab.mp4",
+    "ba": "media/c02-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c03-latentsync",
+   "clip": 3,
+   "slug": "C004_J_1_F_02_012_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c03-latentsync-ab.mp4",
+    "ba": "media/c03-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c03-ditto",
+   "clip": 3,
+   "slug": "C004_J_1_F_02_012_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c03-ditto-ab.mp4",
+    "ba": "media/c03-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c03-videoretalking",
+   "clip": 3,
+   "slug": "C004_J_1_F_02_012_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c03-videoretalking-ab.mp4",
+    "ba": "media/c03-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c03-musetalk",
+   "clip": 3,
+   "slug": "C004_J_1_F_02_012_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c03-musetalk-ab.mp4",
+    "ba": "media/c03-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c04-latentsync",
+   "clip": 4,
+   "slug": "C293_J_1_F_03_002_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c04-latentsync-ab.mp4",
+    "ba": "media/c04-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c04-ditto",
+   "clip": 4,
+   "slug": "C293_J_1_F_03_002_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c04-ditto-ab.mp4",
+    "ba": "media/c04-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c04-videoretalking",
+   "clip": 4,
+   "slug": "C293_J_1_F_03_002_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c04-videoretalking-ab.mp4",
+    "ba": "media/c04-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c04-musetalk",
+   "clip": 4,
+   "slug": "C293_J_1_F_03_002_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c04-musetalk-ab.mp4",
+    "ba": "media/c04-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c05-latentsync",
+   "clip": 5,
+   "slug": "C293_J_1_F_03_003_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c05-latentsync-ab.mp4",
+    "ba": "media/c05-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c05-ditto",
+   "clip": 5,
+   "slug": "C293_J_1_F_03_003_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c05-ditto-ab.mp4",
+    "ba": "media/c05-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c05-videoretalking",
+   "clip": 5,
+   "slug": "C293_J_1_F_03_003_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c05-videoretalking-ab.mp4",
+    "ba": "media/c05-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c05-musetalk",
+   "clip": 5,
+   "slug": "C293_J_1_F_03_003_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c05-musetalk-ab.mp4",
+    "ba": "media/c05-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c06-latentsync",
+   "clip": 6,
+   "slug": "C293_J_1_F_03_004_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c06-latentsync-ab.mp4",
+    "ba": "media/c06-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c06-ditto",
+   "clip": 6,
+   "slug": "C293_J_1_F_03_004_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c06-ditto-ab.mp4",
+    "ba": "media/c06-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c06-videoretalking",
+   "clip": 6,
+   "slug": "C293_J_1_F_03_004_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c06-videoretalking-ab.mp4",
+    "ba": "media/c06-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c06-musetalk",
+   "clip": 6,
+   "slug": "C293_J_1_F_03_004_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c06-musetalk-ab.mp4",
+    "ba": "media/c06-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c07-latentsync",
+   "clip": 7,
+   "slug": "C293_J_1_F_03_010_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c07-latentsync-ab.mp4",
+    "ba": "media/c07-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c07-ditto",
+   "clip": 7,
+   "slug": "C293_J_1_F_03_010_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c07-ditto-ab.mp4",
+    "ba": "media/c07-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c07-videoretalking",
+   "clip": 7,
+   "slug": "C293_J_1_F_03_010_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c07-videoretalking-ab.mp4",
+    "ba": "media/c07-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c07-musetalk",
+   "clip": 7,
+   "slug": "C293_J_1_F_03_010_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c07-musetalk-ab.mp4",
+    "ba": "media/c07-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c08-latentsync",
+   "clip": 8,
+   "slug": "C596_K_3_F_06_001_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c08-latentsync-ab.mp4",
+    "ba": "media/c08-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c08-ditto",
+   "clip": 8,
+   "slug": "C596_K_3_F_06_001_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c08-ditto-ab.mp4",
+    "ba": "media/c08-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c08-videoretalking",
+   "clip": 8,
+   "slug": "C596_K_3_F_06_001_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c08-videoretalking-ab.mp4",
+    "ba": "media/c08-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c08-musetalk",
+   "clip": 8,
+   "slug": "C596_K_3_F_06_001_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c08-musetalk-ab.mp4",
+    "ba": "media/c08-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c09-latentsync",
+   "clip": 9,
+   "slug": "C596_K_3_F_06_003_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c09-latentsync-ab.mp4",
+    "ba": "media/c09-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c09-ditto",
+   "clip": 9,
+   "slug": "C596_K_3_F_06_003_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c09-ditto-ab.mp4",
+    "ba": "media/c09-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c09-videoretalking",
+   "clip": 9,
+   "slug": "C596_K_3_F_06_003_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c09-videoretalking-ab.mp4",
+    "ba": "media/c09-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c09-musetalk",
+   "clip": 9,
+   "slug": "C596_K_3_F_06_003_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c09-musetalk-ab.mp4",
+    "ba": "media/c09-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c10-latentsync",
+   "clip": 10,
+   "slug": "C596_K_3_F_06_004_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c10-latentsync-ab.mp4",
+    "ba": "media/c10-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c10-ditto",
+   "clip": 10,
+   "slug": "C596_K_3_F_06_004_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c10-ditto-ab.mp4",
+    "ba": "media/c10-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c10-videoretalking",
+   "clip": 10,
+   "slug": "C596_K_3_F_06_004_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c10-videoretalking-ab.mp4",
+    "ba": "media/c10-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c10-musetalk",
+   "clip": 10,
+   "slug": "C596_K_3_F_06_004_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c10-musetalk-ab.mp4",
+    "ba": "media/c10-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c11-latentsync",
+   "clip": 11,
+   "slug": "C596_K_3_F_06_009_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c11-latentsync-ab.mp4",
+    "ba": "media/c11-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c11-ditto",
+   "clip": 11,
+   "slug": "C596_K_3_F_06_009_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c11-ditto-ab.mp4",
+    "ba": "media/c11-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c11-videoretalking",
+   "clip": 11,
+   "slug": "C596_K_3_F_06_009_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c11-videoretalking-ab.mp4",
+    "ba": "media/c11-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c11-musetalk",
+   "clip": 11,
+   "slug": "C596_K_3_F_06_009_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c11-musetalk-ab.mp4",
+    "ba": "media/c11-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c12-latentsync",
+   "clip": 12,
+   "slug": "C670_K_5_M_04_003_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c12-latentsync-ab.mp4",
+    "ba": "media/c12-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c12-ditto",
+   "clip": 12,
+   "slug": "C670_K_5_M_04_003_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c12-ditto-ab.mp4",
+    "ba": "media/c12-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c12-videoretalking",
+   "clip": 12,
+   "slug": "C670_K_5_M_04_003_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c12-videoretalking-ab.mp4",
+    "ba": "media/c12-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c12-musetalk",
+   "clip": 12,
+   "slug": "C670_K_5_M_04_003_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c12-musetalk-ab.mp4",
+    "ba": "media/c12-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c13-latentsync",
+   "clip": 13,
+   "slug": "C670_K_5_M_04_005_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c13-latentsync-ab.mp4",
+    "ba": "media/c13-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c13-ditto",
+   "clip": 13,
+   "slug": "C670_K_5_M_04_005_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c13-ditto-ab.mp4",
+    "ba": "media/c13-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c13-videoretalking",
+   "clip": 13,
+   "slug": "C670_K_5_M_04_005_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c13-videoretalking-ab.mp4",
+    "ba": "media/c13-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c13-musetalk",
+   "clip": 13,
+   "slug": "C670_K_5_M_04_005_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c13-musetalk-ab.mp4",
+    "ba": "media/c13-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c14-latentsync",
+   "clip": 14,
+   "slug": "C670_K_5_M_04_007_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c14-latentsync-ab.mp4",
+    "ba": "media/c14-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c14-ditto",
+   "clip": 14,
+   "slug": "C670_K_5_M_04_007_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c14-ditto-ab.mp4",
+    "ba": "media/c14-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c14-videoretalking",
+   "clip": 14,
+   "slug": "C670_K_5_M_04_007_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c14-videoretalking-ab.mp4",
+    "ba": "media/c14-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c14-musetalk",
+   "clip": 14,
+   "slug": "C670_K_5_M_04_007_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c14-musetalk-ab.mp4",
+    "ba": "media/c14-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c15-latentsync",
+   "clip": 15,
+   "slug": "C670_K_5_M_04_010_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c15-latentsync-ab.mp4",
+    "ba": "media/c15-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c15-ditto",
+   "clip": 15,
+   "slug": "C670_K_5_M_04_010_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c15-ditto-ab.mp4",
+    "ba": "media/c15-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c15-videoretalking",
+   "clip": 15,
+   "slug": "C670_K_5_M_04_010_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c15-videoretalking-ab.mp4",
+    "ba": "media/c15-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c15-musetalk",
+   "clip": 15,
+   "slug": "C670_K_5_M_04_010_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c15-musetalk-ab.mp4",
+    "ba": "media/c15-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c16-latentsync",
+   "clip": 16,
+   "slug": "C686_K_3_M_01_001_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c16-latentsync-ab.mp4",
+    "ba": "media/c16-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c16-ditto",
+   "clip": 16,
+   "slug": "C686_K_3_M_01_001_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c16-ditto-ab.mp4",
+    "ba": "media/c16-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c16-videoretalking",
+   "clip": 16,
+   "slug": "C686_K_3_M_01_001_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c16-videoretalking-ab.mp4",
+    "ba": "media/c16-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c16-musetalk",
+   "clip": 16,
+   "slug": "C686_K_3_M_01_001_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c16-musetalk-ab.mp4",
+    "ba": "media/c16-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c17-latentsync",
+   "clip": 17,
+   "slug": "C686_K_3_M_01_003_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c17-latentsync-ab.mp4",
+    "ba": "media/c17-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c17-ditto",
+   "clip": 17,
+   "slug": "C686_K_3_M_01_003_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c17-ditto-ab.mp4",
+    "ba": "media/c17-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c17-videoretalking",
+   "clip": 17,
+   "slug": "C686_K_3_M_01_003_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c17-videoretalking-ab.mp4",
+    "ba": "media/c17-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c17-musetalk",
+   "clip": 17,
+   "slug": "C686_K_3_M_01_003_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c17-musetalk-ab.mp4",
+    "ba": "media/c17-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c18-latentsync",
+   "clip": 18,
+   "slug": "C686_K_3_M_01_004_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c18-latentsync-ab.mp4",
+    "ba": "media/c18-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c18-ditto",
+   "clip": 18,
+   "slug": "C686_K_3_M_01_004_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c18-ditto-ab.mp4",
+    "ba": "media/c18-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c18-videoretalking",
+   "clip": 18,
+   "slug": "C686_K_3_M_01_004_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c18-videoretalking-ab.mp4",
+    "ba": "media/c18-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c18-musetalk",
+   "clip": 18,
+   "slug": "C686_K_3_M_01_004_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c18-musetalk-ab.mp4",
+    "ba": "media/c18-musetalk-ba.mp4"
+   }
+  },
+  {
+   "id": "c19-latentsync",
+   "clip": 19,
+   "slug": "C686_K_3_M_01_011_A",
+   "rival": "latentsync",
+   "files": {
+    "ab": "media/c19-latentsync-ab.mp4",
+    "ba": "media/c19-latentsync-ba.mp4"
+   }
+  },
+  {
+   "id": "c19-ditto",
+   "clip": 19,
+   "slug": "C686_K_3_M_01_011_A",
+   "rival": "ditto",
+   "files": {
+    "ab": "media/c19-ditto-ab.mp4",
+    "ba": "media/c19-ditto-ba.mp4"
+   }
+  },
+  {
+   "id": "c19-videoretalking",
+   "clip": 19,
+   "slug": "C686_K_3_M_01_011_A",
+   "rival": "videoretalking",
+   "files": {
+    "ab": "media/c19-videoretalking-ab.mp4",
+    "ba": "media/c19-videoretalking-ba.mp4"
+   }
+  },
+  {
+   "id": "c19-musetalk",
+   "clip": 19,
+   "slug": "C686_K_3_M_01_011_A",
+   "rival": "musetalk",
+   "files": {
+    "ab": "media/c19-musetalk-ab.mp4",
+    "ba": "media/c19-musetalk-ba.mp4"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "id": "check0-ab",
+   "slug": "C293_J_1_F_03_007_A",
+   "file": "media/check0-ab.mp4",
+   "expected": "A"
+  },
+  {
+   "id": "check0-ba",
+   "slug": "C293_J_1_F_03_007_A",
+   "file": "media/check0-ba.mp4",
+   "expected": "B"
+  },
+  {
+   "id": "check1-ab",
+   "slug": "C686_K_3_M_01_008_A",
+   "file": "media/check1-ab.mp4",
+   "expected": "A"
+  },
+  {
+   "id": "check1-ba",
+   "slug": "C686_K_3_M_01_008_A",
+   "file": "media/check1-ba.mp4",
+   "expected": "B"
+  }
+ ],
+ "ours": "z2-w10-12k-g050-comp-photo",
+ "rival_arms": {
+  "latentsync": "latentsync15-photo",
+  "ditto": "official",
+  "videoretalking": "videoretalking-photo",
+  "musetalk": "musetalk15-photo"
+ }
+}

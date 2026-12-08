@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말하는 얼굴 영상 비교 평가</title>
+<meta name="description" content="사진 한 장과 한국어 음성으로 만든 두 영상을 보고, 입 모양이 소리와 더 잘 맞는 쪽과 더 자연스러운 쪽을 고르는 익명 평가입니다. 약 8분.">
+<meta name="theme-color" content="#17181a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --canvas: #17181a; --panel: #121316; --card: #1e1f22; --rule: #2a2b2e;
+  --text: #dddddd; --heading: #f7fcf9; --muted: #9a9fa3; --mint: #b8edda; --mint-deep: #1f3b2a; --warn: #e8cb91;
+  --sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--canvas); color: var(--text); font-family: var(--sans); line-height: 1.7; word-break: keep-all; }
+main { max-width: 860px; margin: 0 auto; padding: 36px 18px 60px; }
+.panel { background: var(--panel); border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, .4); padding: 34px 32px; }
+h1 { margin: 0 0 10px; font-size: 2rem; font-weight: 600; color: var(--heading); letter-spacing: -.02em; }
+h2 { margin: 0 0 8px; font-size: 1.25rem; color: #fff; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); font-size: .92rem; }
+ul { margin: 0 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.field { margin: 18px 0; }
+.field > b { display: block; color: #fff; margin-bottom: 8px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button, .scale button { font: inherit; font-size: .92rem; border: 1px solid var(--rule); background: var(--card); color: var(--text); border-radius: 50px; padding: 9px 16px; cursor: pointer; }
+.choices button[aria-pressed="true"], .scale button[aria-pressed="true"] { background: var(--mint); color: #10201a; border-color: var(--mint); font-weight: 600; }
+.consent { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+.consent input { margin-top: 6px; width: 18px; height: 18px; accent-color: var(--mint); }
+.go { font: inherit; font-weight: 600; border: 0; border-radius: 50px; padding: 12px 28px; background: var(--mint); color: #10201a; cursor: pointer; }
+.go:disabled { opacity: .4; cursor: not-allowed; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.bar { height: 6px; background: var(--card); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+.bar i { display: block; height: 100%; background: var(--mint); width: 0; transition: width .3s ease; }
+video { display: block; width: 100%; aspect-ratio: 2 / 1; background: #000; border-radius: 12px; }
+.hint { margin: 10px 0 18px; color: var(--muted); font-size: .9rem; }
+.hint.wait { color: var(--warn); }
+.q { background: var(--card); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+.q b { display: block; color: #fff; margin-bottom: 10px; }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.scale button { border-radius: 10px; padding: 10px 4px; font-size: .85rem; line-height: 1.35; }
+.ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; margin-top: 6px; }
+.next { display: flex; justify-content: flex-end; margin-top: 8px; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) { .panel { padding: 24px 16px; } h1 { font-size: 1.6rem; } .scale button { font-size: .75rem; } }
+</style>
+</head>
+<body>
+<main>
+<section class="panel" id="intro">
+  <h1>말하는 얼굴 영상 비교 평가</h1>
+  <p>사진 한 장과 한국어 음성으로 만든 영상 두 개(A, B)를 나란히 보고, 두 가지를 골라 주세요.</p>
+  <ul>
+    <li><b>입 모양이 소리와 더 잘 맞는 쪽</b>: 말소리와 입의 열고 닫힘이 제때 맞는지</li>
+    <li><b>더 자연스러운 쪽</b>: 얼굴이 사람처럼 보이는지, 화질이 깨지거나 떨리지 않는지</li>
+  </ul>
+  <p>모두 22문항이고 약 8분 걸립니다. 각 영상은 10초이며 다시 볼 수 있습니다. <b>소리를 켜고</b>, 가능하면 이어폰이나 헤드폰으로 들어 주세요.</p>
+  <p class="muted">익명 평가입니다. 이름, 이메일, 연락처는 묻지 않으며, 답변, 답하는 데 걸린 시간, 무작위로 만든 참가 번호, 아래 두 문항만 저장합니다. 결과는 연구 목적의 통계로만 씁니다. 중간에 그만두셔도 됩니다.</p>
+  <div class="field"><b>한국어가 모국어인가요?</b>
+    <div class="choices" data-name="native"><button type="button" data-value="yes">예</button><button type="button" data-value="no">아니요</button></div></div>
+  <div class="field"><b>무엇으로 듣고 계신가요?</b>
+    <div class="choices" data-name="device"><button type="button" data-value="headphones">이어폰·헤드폰</button><button type="button" data-value="speakers">스피커</button></div></div>
+  <label class="consent"><input type="checkbox" id="agree"><span>위 내용을 읽었고, 익명 답변이 연구에 쓰이는 데 동의합니다.</span></label>
+  <button type="button" class="go" id="start" disabled>시작하기</button>
+  <p class="muted" id="resume-note" hidden style="margin-top:12px">이전에 하던 평가가 있어 이어서 진행합니다.</p>
+</section>
+
+<section class="panel" id="trial" hidden>
+  <div class="top"><h2 id="count">1 / 22</h2><span class="muted">영상을 끝까지 본 뒤 답할 수 있습니다</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <video id="video" controls playsinline preload="auto"></video>
+  <p class="hint wait" id="hint">▶ 눌러 끝까지 봐 주세요. 소리가 켜져 있는지 확인해 주세요.</p>
+  <div class="q"><b>어느 쪽 입 모양이 소리와 더 잘 맞나요?</b>
+    <div class="scale" data-q="sync"></div><div class="ends"><span>A 쪽</span><span>B 쪽</span></div></div>
+  <div class="q"><b>어느 쪽 얼굴이 더 자연스러운가요? (화질, 떨림, 어색함)</b>
+    <div class="scale" data-q="natural"></div><div class="ends"><span>A 쪽</span><span>B 쪽</span></div></div>
+  <div class="next"><button type="button" class="go" id="next" disabled>다음</button></div>
+</section>
+
+<section class="panel" id="done" hidden>
+  <h1>참여해 주셔서 고맙습니다</h1>
+  <p id="done-text">답변을 보내는 중입니다…</p>
+  <p class="muted">참가 번호: <span id="sid"></span></p>
+  <button type="button" class="go" id="download" hidden>결과 파일 받기</button>
+</section>
+</main>
+<script src="config.js"></script>
+<script>
+const VERSION = "2026-12-08";
+const KEY = "konet-userstudy-v1";
+const LEVELS = [["-2", "A가 훨씬"], ["-1", "A가 조금"], ["0", "비슷함"], ["1", "B가 조금"], ["2", "B가 훨씬"]];
+const $ = id => document.getElementById(id);
+const shuffle = (list, rand = Math.random) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } },
+                save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} } };
+let state = null, plan = null, current = null;
+
+function makeSession(trials, profile) {
+  // each participant: all 20 clips once, every rival on 5 of them, random sides, 2 attention checks after the 3rd trial
+  const clips = shuffle(trials.clips.map((_, i) => i));
+  const rivals = shuffle(trials.rivals.flatMap(r => Array(trials.clips.length / trials.rivals.length).fill(r)));
+  const items = clips.map((clip, i) => {
+    const pair = trials.pairs.find(p => p.clip === clip && p.rival === rivals[i]);
+    const order = Math.random() < 0.5 ? "ab" : "ba";
+    return { kind: "pair", id: pair.id, slug: pair.slug, rival: pair.rival, order, file: pair.files[order] };
+  });
+  const checks = [0, 1].map(n => { const options = trials.checks.filter(c => c.id.startsWith(`check${n}-`)); return options[Math.floor(Math.random() * options.length)]; });
+  for (const check of checks) {
+    const at = 3 + Math.floor(Math.random() * (items.length - 2));
+    items.splice(at, 0, { kind: "check", id: check.id, slug: check.slug, expected: check.expected, file: check.file });
+  }
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).slice(0, 18);
+  return { session: id, version: VERSION, started: new Date().toISOString(), profile, items, answers: [], index: 0,
+           mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent) };
+}
+
+function choices(name) {
+  const box = document.querySelector(`.choices[data-name="${name}"]`);
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    box.dataset.value = b.dataset.value; readyToStart();
+  });
+}
+function readyToStart() {
+  $("start").disabled = !($("agree").checked && document.querySelector('[data-name="native"]').dataset.value && document.querySelector('[data-name="device"]').dataset.value);
+}
+
+function scales() {
+  for (const box of document.querySelectorAll(".scale")) {
+    box.innerHTML = LEVELS.map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="false">${t}</button>`).join("");
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      current[box.dataset.q] = Number(b.dataset.value); readyToNext();
+    });
+  }
+}
+function readyToNext() { $("next").disabled = !(current && current.ended && current.sync !== undefined && current.natural !== undefined); }
+
+function show(index) {
+  const item = state.items[index];
+  current = { started: performance.now(), plays: 0, ended: false };
+  $("count").textContent = `${index + 1} / ${state.items.length}`;
+  $("bar").style.width = `${100 * index / state.items.length}%`;
+  document.querySelectorAll(".scale button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  $("hint").textContent = "▶ 눌러 끝까지 봐 주세요. 소리가 켜져 있는지 확인해 주세요.";
+  $("hint").classList.add("wait");
+  const video = $("video");
+  video.src = item.file;
+  video.load();
+  readyToNext();
+  window.scrollTo({ top: 0 });
+}
+
+function record() {
+  const item = state.items[state.index];
+  // the clip's own model is A when order is "ab": a negative answer then favours ours
+  const towardOurs = v => item.kind !== "pair" ? null : (item.order === "ab" ? -v : v);
+  const answer = { n: state.index + 1, kind: item.kind, id: item.id, slug: item.slug, rival: item.rival || "", order: item.order || "",
+                   sync: current.sync, natural: current.natural, sync_ours: towardOurs(current.sync), natural_ours: towardOurs(current.natural),
+                   plays: current.plays, seconds: Math.round((performance.now() - current.started) / 100) / 10 };
+  if (item.kind === "check") answer.check_pass = item.expected === "A" ? current.sync < 0 : current.sync > 0;
+  state.answers.push(answer);
+  state.index += 1;
+  store.save(state);
+}
+
+async function finish() {
+  $("trial").hidden = true; $("done").hidden = false; $("sid").textContent = state.session;
+  state.finished = new Date().toISOString();
+  const checks = state.answers.filter(a => a.kind === "check");
+  const payload = { session: state.session, version: state.version, started: state.started, finished: state.finished,
+                    native: state.profile.native, device: state.profile.device, mobile: state.mobile,
+                    checks_passed: checks.filter(a => a.check_pass).length, checks: checks.length, answers: state.answers };
+  const endpoint = (window.STUDY_CONFIG || {}).endpoint || "";
+  if (!endpoint) {
+    $("done-text").textContent = "수집 주소가 아직 설정되지 않아 답변을 보내지 못했습니다. 아래 버튼으로 결과 파일을 받아 운영자에게 전해 주세요.";
+    const button = $("download"); button.hidden = false;
+    button.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: "application/json" })); a.download = `konet-userstudy-${state.session}.json`; a.click(); };
+    return;
+  }
+  try {
+    await fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    $("done-text").textContent = "답변을 보냈습니다. 평가에 참여해 주셔서 감사합니다.";
+    state.sent = true; store.save(state);
+  } catch (error) {
+    $("done-text").textContent = "답변을 보내지 못했습니다. 인터넷 연결을 확인한 뒤 이 페이지를 새로고침하면 다시 보냅니다.";
+  }
+}
+
+async function boot() {
+  plan = await (await fetch("trials.json", { cache: "no-cache" })).json();
+  choices("native"); choices("device"); scales();
+  $("agree").addEventListener("change", readyToStart);
+  const saved = store.load();
+  const video = $("video");
+  video.addEventListener("play", () => { if (current) current.plays += 1; });
+  video.addEventListener("ended", () => { if (!current) return; current.ended = true; $("hint").textContent = "답을 고른 뒤 ‘다음’을 눌러 주세요. 다시 보셔도 됩니다."; $("hint").classList.remove("wait"); readyToNext(); });
+  $("next").addEventListener("click", () => { record(); if (state.index >= state.items.length) finish(); else show(state.index); });
+  if (saved && saved.version === VERSION && !saved.sent) {
+    state = saved;
+    if (state.index >= state.items.length) { $("intro").hidden = true; finish(); return; }
+    $("resume-note").hidden = false; $("start").disabled = false; $("start").textContent = "이어서 하기";
+    document.querySelectorAll(".field, .consent").forEach(x => x.hidden = true);
+  }
+  $("start").addEventListener("click", () => {
+    if (!state) state = makeSession(plan, { native: document.querySelector('[data-name="native"]').dataset.value, device: document.querySelector('[data-name="device"]').dataset.value });
+    store.save(state);
+    $("intro").hidden = true; $("trial").hidden = false; show(state.index);
+  });
+}
+boot();
+</script>
+</body>
+</html>
