@@ -71,7 +71,7 @@ function doPost(e) {
 /**
  * Rebuilds the "요약" sheet: participants, attention checks, and for every rival and question the share of pairs where
  * our video was preferred / judged the same / the rival was preferred, from sessions that passed both checks.
- * Called after every answer; also from the spreadsheet menu KoNet > 요약 다시 계산.
+ * Called after every answer (it can also be run by hand from the script editor).
  */
 function updateSummary() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
@@ -106,10 +106,6 @@ function updateSummary() {
   sheet.getRange(10, 4, 8, 3).setNumberFormat("0.0%");
   sheet.getRange(10, 7, 8, 1).setNumberFormat("+0.00;-0.00;0.00");
   sheet.autoResizeColumns(1, width);
-}
-
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu("KoNet").addItem("요약 다시 계산", "updateSummary").addToUi();
 }
 
 function doGet() {
