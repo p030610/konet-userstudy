@@ -52,6 +52,11 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  try {
+    updateSummary();
+  } catch (error) {
+    console.error(error);
+  }
   if (NOTIFY_BY_MAIL) {
     const book = SpreadsheetApp.getActiveSpreadsheet();
     const total = book.getSheetByName("sessions").getLastRow() - 1;
@@ -61,6 +66,50 @@ function doPost(e) {
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(), `[KoNet 평가] 새 응답 (${total}명째)`, body);
   }
   return ContentService.createTextOutput("ok");
+}
+
+/**
+ * Rebuilds the "요약" sheet: participants, attention checks, and for every rival and question the share of pairs where
+ * our video was preferred / judged the same / the rival was preferred, from sessions that passed both checks.
+ * Called after every answer; also from the spreadsheet menu KoNet > 요약 다시 계산.
+ */
+function updateSummary() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const sessionSheet = book.getSheetByName("sessions"), answerSheet = book.getSheetByName("answers");
+  if (!sessionSheet || !answerSheet) return;
+  const sessions = sessionSheet.getDataRange().getValues().slice(1).filter(r => r[1] && String(r[2]) !== "test");
+  const good = sessions.filter(r => Number(r[8]) === Number(r[9]) && Number(r[9]) > 0);
+  const goodIds = new Set(good.map(r => r[1]));
+  const answers = answerSheet.getDataRange().getValues().slice(1).filter(a => goodIds.has(a[0]) && a[2] === "pair");
+  const width = 7, pad = row => row.concat(Array(width - row.length).fill(""));
+  const rows = [pad(["KoNet 사용자 평가 요약"]), pad(["갱신", new Date()]), pad([]),
+                pad(["참여자 (끝까지 마침)", sessions.length]),
+                pad(["주의력 확인 모두 통과 (집계 대상)", good.length]),
+                pad(["  그중 한국어 모국어", good.filter(r => r[5] === "yes").length]),
+                pad(["  그중 이어폰·헤드폰", good.filter(r => r[6] === "headphones").length]), pad([]),
+                ["질문", "상대 모델", "쌍 수", "우리가 낫다", "비슷함", "상대가 낫다", "평균 (−2~+2, +는 우리 쪽)"]];
+  for (const [question, column] of [["입 모양과 소리", 9], ["자연스러움", 10]]) {
+    for (const rival of Object.keys(RIVAL_NAMES)) {
+      const values = answers.filter(a => a[5] === rival).map(a => Number(a[column]));
+      const n = values.length;
+      const share = test => n ? values.filter(test).length / n : "";
+      rows.push([question, RIVAL_NAMES[rival], n, share(v => v > 0), share(v => v === 0), share(v => v < 0),
+                 n ? values.reduce((x, y) => x + y, 0) / n : ""]);
+    }
+  }
+  let sheet = book.getSheetByName("요약");
+  if (!sheet) sheet = book.insertSheet("요약", 0);
+  sheet.clear();
+  sheet.getRange(1, 1, rows.length, width).setValues(rows);
+  sheet.getRange(1, 1).setFontWeight("bold").setFontSize(13);
+  sheet.getRange(9, 1, 1, width).setFontWeight("bold");
+  sheet.getRange(10, 4, 8, 3).setNumberFormat("0.0%");
+  sheet.getRange(10, 7, 8, 1).setNumberFormat("+0.00;-0.00;0.00");
+  sheet.autoResizeColumns(1, width);
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("KoNet").addItem("요약 다시 계산", "updateSummary").addToUi();
 }
 
 function doGet() {
