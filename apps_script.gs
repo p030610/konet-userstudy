@@ -1,10 +1,13 @@
 /**
- * KoNet user study: receives one finished session (JSON, sent by index.html) and appends it to the spreadsheet
- * this script is bound to. Sheet "sessions": one row per participant. Sheet "answers": one row per answered item.
+ * KoNet user study: receives one finished session (JSON, sent by index.html), appends it to the spreadsheet this
+ * script is bound to, and mails a short summary to the account that deployed the script (no address is written here).
+ * Sheet "sessions": one row per participant. Sheet "answers": one row per answered item.
  * Setup: see README.md ("수집 시트 만들기").
  */
+const NOTIFY_BY_MAIL = true;   // false: only the spreadsheet
 const SESSION_HEADER = ["received", "session", "version", "started", "finished", "native", "device", "mobile", "checks_passed", "checks", "answers"];
 const ANSWER_HEADER = ["session", "n", "kind", "id", "slug", "rival", "order", "sync", "natural", "sync_ours", "natural_ours", "plays", "seconds", "check_pass"];
+const RIVAL_NAMES = { latentsync: "LatentSync 1.5", ditto: "Ditto (공식)", videoretalking: "VideoReTalking", musetalk: "MuseTalk 1.5" };
 
 function sheet_(name, header) {
   const book = SpreadsheetApp.getActiveSpreadsheet();
@@ -16,11 +19,23 @@ function sheet_(name, header) {
   return sheet;
 }
 
+function summary_(data) {
+  const lines = [];
+  for (const rival of Object.keys(RIVAL_NAMES)) {
+    const own = (data.answers || []).filter(a => a.kind === "pair" && a.rival === rival);
+    if (!own.length) continue;
+    const better = own.filter(a => a.sync_ours > 0).length, same = own.filter(a => a.sync_ours === 0).length;
+    lines.push(`  ${RIVAL_NAMES[rival]}: 입 모양이 우리 쪽이 낫다 ${better}, 비슷 ${same}, 상대가 낫다 ${own.length - better - same}`);
+  }
+  return lines.join("\n");
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
+  let data;
   try {
-    const data = JSON.parse(e.postData.contents);
+    data = JSON.parse(e.postData.contents);
     const sessions = sheet_("sessions", SESSION_HEADER);
     const answers = sheet_("answers", ANSWER_HEADER);
     const seen = sessions.getRange(1, 2, Math.max(sessions.getLastRow(), 1), 1).getValues().flat();
@@ -34,12 +49,28 @@ function doPost(e) {
     if (rows.length) {
       answers.getRange(answers.getLastRow() + 1, 1, rows.length, ANSWER_HEADER.length).setValues(rows);
     }
-    return ContentService.createTextOutput("ok");
   } finally {
     lock.releaseLock();
   }
+  if (NOTIFY_BY_MAIL) {
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    const total = book.getSheetByName("sessions").getLastRow() - 1;
+    const body = [`참가 번호 ${data.session}`, `한국어 모국어: ${data.native}, 듣는 장치: ${data.device}`,
+                  `주의력 확인 ${data.checks_passed}/${data.checks} 통과`, summary_(data), "",
+                  `지금까지 ${total}명 참여. 전체 기록: ${book.getUrl()}`].join("\n");
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), `[KoNet 평가] 새 응답 (${total}명째)`, body);
+  }
+  return ContentService.createTextOutput("ok");
 }
 
 function doGet() {
   return ContentService.createTextOutput("KoNet user study collector is running.");
+}
+
+/** Run once from the editor after deploying: checks that the sheet and the mail work. */
+function selfTest() {
+  doPost({ postData: { contents: JSON.stringify({ session: "selftest-" + Date.now(), version: "test", started: "", finished: "",
+    native: "yes", device: "headphones", mobile: false, checks_passed: 2, checks: 2,
+    answers: [{ n: 1, kind: "pair", id: "c00-latentsync", slug: "test", rival: "latentsync", order: "ab", sync: -1, natural: 0,
+                sync_ours: 1, natural_ours: 0, plays: 1, seconds: 12.3 }] }) } });
 }
