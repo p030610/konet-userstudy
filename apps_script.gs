@@ -108,7 +108,62 @@ function updateSummary() {
   [260, 150, 70, 100, 80, 100, 190].forEach((pixels, i) => sheet.setColumnWidth(i + 1, pixels));
 }
 
-function doGet() {
+/** Two-sided 95% t value for df degrees of freedom (normal value from 61 on). */
+function t95_(df) {
+  const table = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131,
+                 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
+  if (df <= 30) return table[df - 1];
+  return df <= 60 ? 2.0 : 1.96;
+}
+
+/**
+ * Totals only, for the challenge page (no session ids, no individual answers): participants, sessions that passed the
+ * attention checks, and for every question and rival the share of pairs where ours / neither / the rival was preferred,
+ * the mean (-2..+2, + = ours) and a 95% interval over participants (t interval of each participant's mean).
+ */
+function results_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const sessionSheet = book.getSheetByName("sessions"), answerSheet = book.getSheetByName("answers");
+  const out = { updated: new Date().toISOString(), participants: 0, passed: 0, native: 0, headphones: 0, rows: [] };
+  if (!sessionSheet || !answerSheet) return out;
+  const sessions = sessionSheet.getDataRange().getValues().slice(1).filter(r => r[1] && String(r[2]) !== "test");
+  const good = sessions.filter(r => Number(r[8]) === Number(r[9]) && Number(r[9]) > 0);
+  const goodIds = new Set(good.map(r => r[1]));
+  const answers = answerSheet.getDataRange().getValues().slice(1).filter(a => goodIds.has(a[0]) && a[2] === "pair");
+  out.participants = sessions.length;
+  out.passed = good.length;
+  out.native = good.filter(r => r[5] === "yes").length;
+  out.headphones = good.filter(r => r[6] === "headphones").length;
+  for (const [question, column] of [["sync", 9], ["natural", 10]]) {
+    for (const rival of Object.keys(RIVAL_NAMES)) {
+      const own = answers.filter(a => a[5] === rival);
+      const values = own.map(a => Number(a[column]));
+      const n = values.length;
+      const byPerson = {};
+      own.forEach((a, i) => (byPerson[a[0]] = byPerson[a[0]] || []).push(values[i]));
+      const people = Object.values(byPerson).map(v => v.reduce((x, y) => x + y, 0) / v.length);
+      const k = people.length;
+      const mean = n ? values.reduce((x, y) => x + y, 0) / n : null;
+      let low = null, high = null;
+      if (k >= 2) {
+        const m = people.reduce((x, y) => x + y, 0) / k;
+        const sd = Math.sqrt(people.reduce((x, y) => x + (y - m) * (y - m), 0) / (k - 1));
+        const half = t95_(k - 1) * sd / Math.sqrt(k);
+        low = m - half;
+        high = m + half;
+      }
+      out.rows.push({ question: question, rival: rival, name: RIVAL_NAMES[rival], pairs: n, people: k,
+                      ours: n ? values.filter(v => v > 0).length / n : null, same: n ? values.filter(v => v === 0).length / n : null,
+                      theirs: n ? values.filter(v => v < 0).length / n : null, mean: mean, low: low, high: high });
+    }
+  }
+  return out;
+}
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.summary) {
+    return ContentService.createTextOutput(JSON.stringify(results_())).setMimeType(ContentService.MimeType.JSON);
+  }
   return ContentService.createTextOutput("KoNet user study collector is running.");
 }
 
