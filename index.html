@@ -48,6 +48,7 @@ video { display: block; width: 100%; aspect-ratio: 2 / 1; background: #000; bord
 .next { display: flex; justify-content: flex-end; margin-top: 8px; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 [hidden] { display: none !important; }
+.notice { background: #3a3215; color: var(--warn); border-radius: 12px; padding: 12px 16px; font-size: .92rem; }
 @media (max-width: 560px) { .panel { padding: 24px 16px; } h1 { font-size: 1.6rem; } .scale button { font-size: .75rem; } }
 </style>
 </head>
@@ -67,6 +68,7 @@ video { display: block; width: 100%; aspect-ratio: 2 / 1; background: #000; bord
   <div class="field"><b>무엇으로 듣고 계신가요?</b>
     <div class="choices" data-name="device"><button type="button" data-value="headphones">이어폰·헤드폰</button><button type="button" data-value="speakers">스피커</button></div></div>
   <label class="consent"><input type="checkbox" id="agree"><span>위 내용을 읽었고, 익명 답변이 연구에 쓰이는 데 동의합니다.</span></label>
+  <p class="notice" id="not-ready" hidden>아직 답변 수집이 준비되지 않았습니다. 지금은 연습으로만 해 볼 수 있으며, 마지막에 결과 파일을 받게 됩니다.</p>
   <button type="button" class="go" id="start" disabled>시작하기</button>
   <p class="muted" id="resume-note" hidden style="margin-top:12px">이전에 하던 평가가 있어 이어서 진행합니다.</p>
 </section>
@@ -197,6 +199,7 @@ async function finish() {
 
 async function boot() {
   plan = await (await fetch("trials.json", { cache: "no-cache" })).json();
+  if (!((window.STUDY_CONFIG || {}).endpoint)) $("not-ready").hidden = false;
   choices("native"); choices("device"); scales();
   $("agree").addEventListener("change", readyToStart);
   const saved = store.load();
